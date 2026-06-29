@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Posting</title>
+<link rel="stylesheet" href="style4.css">
+</head>
+<body>
+<nav>
+<h1>Job Posting</h1>
+</nav>
+<div class="container">
+<h2>Create Job</h2>
+<input id="company" placeholder="Company Name">
+<input id="role" placeholder="Role">
+<input id="skills" placeholder="Skills">
+<input id="salary" placeholder="Salary">
+<input id="experience" placeholder="Experience">
+<input id="location" placeholder="Location"><br>
+<button onclick="saveJob()">Submit Job</button><br><br><br>
+<h2>Your Posted Jobs</h2><br><br>
+<div id="jobs"></div>
+<br><br>
+<a href="Home.html">Go Home</a>
+</div>
+<script src="script4.js"></script>
+<script>
+window.onload = function(){
+displayJobs();
+}
+</script>
+</body>
+</html>

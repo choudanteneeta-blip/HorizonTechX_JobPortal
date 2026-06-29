@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration</title>
+<link rel="stylesheet" href="style4.css">
+</head>
+<body>
+<div class="form-container">
+<h1>Registration</h1>
+<form onsubmit="registerUser(event)">
+<input type="text" id="name" placeholder="Enter Name" required><br><br>
+<input type="email" id="email" placeholder="Enter Email" required><br><br>
+<input type="text" id="mobile" placeholder="Enter Mobile Number" required><br><br>
+<input type="date" id="dob" required><br><br>
+<input type="password" id="password" placeholder="Enter Password" required><br><br>
+<input type="password" id="confirmPassword" placeholder="Enter Confirm Password" required><br><br>
+<button type="submit">Register</button>
+<p>Already have an account?<a href="Login.html">Login</a>
+</p>
+</form>
+</div>
+<script>
+function registerUser(event){
+event.preventDefault();
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let mobile = document.getElementById("mobile").value;
+let dob = document.getElementById("dob").value;
+let password = document.getElementById("password").value;
+let confirmPassword = document.getElementById("confirmPassword").value;
+if(password !== confirmPassword){
+alert("Password not match");
+return;
+}
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let check = users.find(function(u){
+return u.email == email;
+});
+if(check){
+alert("User already registered");
+return;
+}
+let user = {
+name:name,
+email:email,
+mobile:mobile,
+dob:dob,
+password:password
+};
+users.push(user);
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+alert("Registration Successfully");
+window.location.href="Login.html";
+}
+</script>
+</body>
+</html>

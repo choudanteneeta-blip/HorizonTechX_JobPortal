@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Notification</title>
+<link rel="stylesheet" href="style4.css">
+</head>
+<body>
+<nav>
+<h1>Notifications</h1>
+</nav>
+<div class="container">
+<h2>Applied Jobs</h2>
+<div id="notification"></div><br>
+<a href="Home.html">Go Home</a>
+</div>
+<script>
+let apps = JSON.parse(localStorage.getItem("applications")) || [];
+let output="";
+apps.forEach(function(app,index){
+output += `
+<div class="jobCard">
+<h2>${index+1}. ${app.company}</h2>
+<p>Role : ${app.role}</p>
+<p>Applied By : ${app.user}</p>
+<p>Location : ${app.location}</p>
+<p>Status : Applied</p>
+</div>
+`;
+});
+document.getElementById("notification").innerHTML = output;
+</script>
+</body>
+</html>

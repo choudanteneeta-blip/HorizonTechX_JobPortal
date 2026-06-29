@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Portal</title>
+<link rel="stylesheet" href="style4.css">
+</head>
+<body>
+<nav class="navbar">
+<div class="logo">Job Portal</div>
+<div class="menu">
+<a href="Home.html">Home</a>
+<a href="Registration.html">Register</a>
+<a href="Login.html">Login</a>
+<a href="Jobs.html">Jobs</a>
+<a href="Companies.html">Companies</a>
+<a href="Notification.html">
+Notification (<span id="count">0</span>)</a>
+</div>
+</nav>
+
+
+<div class="overlay slider">
+
+<img src="job4.jpg">
+
+<img src="job2.jpg">
+
+<img src="job3.jpg">
+
+<img src="job1.avif">
+
+<section class="welcome">
+<h1>Welcome to Job Portal</h1>
+<h3>Take the next step in your career find your dream job</h3>
+<h2 id="userHello"></h2>
+</section>
+
+</div>
+<section class="jobs-section">
+<h1>Latest Job Postings</h1>
+<div id="jobs"></div>
+</section>
+</section>
+<script src="script4.js"></script>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>JobPortal</h3>
+      <p>Your trusted job portal for finding IT jobs and building better careers.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="Home.html">Home</a>
+      <a href="Jobs.html">Jobs</a>
+      <a href="Companies.html">Companies</a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>📍 Hyderabad, India</p>
+      <p>📞 +91 4455662255</p>
+      <p>✉ support@careerhub.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 JobPortal | All Rights Reserved
+  </div>
+</footer>
+<script>
+let user = JSON.parse(localStorage.getItem("loginUser"));
+if(user){
+document.getElementById("userHello").innerHTML =
+"Hello " + user.name;
+}
+
+</script>
+<script>
+let allJobs = JSON.parse(localStorage.getItem("jobs")) || [];
+if(!Array.isArray(allJobs)){
+allJobs=[];
+}
+let output = "";
+allJobs.forEach(function(job,index){
+output += `
+<div class="jobCard">
+<h2>${job.company}</h2>
+<p><b>Role:</b> ${job.role}</p>
+<p><b>Skills:</b> ${job.skills}</p>
+<p><b>Salary:</b> ${job.salary}</p>
+<p><b>Experience:</b> ${job.experience}</p>
+<p><b>Location:</b> ${job.location}</p>
+<button onclick="applyJob(${index})">
+Apply Job
+</button>
+</div>
+`;
+});
+document.getElementById("jobs").innerHTML = output;
+let apps = JSON.parse(localStorage.getItem("applications")) || [];
+if(!Array.isArray(apps)){
+apps=[];
+}
+if(document.getElementById("count")){
+document.getElementById("count").innerHTML = apps.length;
+}
+</script>
+</body>
+</html>
